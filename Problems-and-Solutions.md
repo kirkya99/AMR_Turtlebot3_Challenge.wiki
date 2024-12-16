@@ -1,0 +1,25 @@
+# Problems and Solutions
+## The code could not find the yaml goals list files
+I created during the begin of the development period multiple yaml-Files for the goals.
+The first list was for the testing of the algorithmn in an simulated environment, the second for the fine tuning of the code with the arena and the last list was the list with the weighting of the goals during the competition.
+The problem was here that the code could not find the files and therefore crashed when I attempted to access the specific goals from the list.
+After searching for the reason for the error I found out that I had to reference the yaml-Files in with an specific tag in the launch file. After referencing the files I could then access the files in my code and store the goals in an list of the class goals.
+## The robot removed points even when they were not visited
+The robot had in the earlier development phase the habit of removing an goal when it had not been reached. This happened mostly when a path was blocked and the robot moved to the next goal after that. \
+A possible reason for this issues was the return value of the move base controller which checked the timeout and the result value from the action server. The result was through the usage of both of these values falsified the return value of the move base controller because after the restructuration which removed the action client result and worked then only with the result value of the timeout, the goal removal worked without a problem.
+## The robot did not move towards the helper goal for entering the hard zone
+During the first attempts of moving the robot towards the helper goal which took the coordinates from the goals four and six. When I started the code the code informed me that the robot has reached the sixth goal but the robot had not even moved. The other case was that the robot tried to recalibrate because it could not find the goal even when it was directly in front of it.\
+A first possible cause of the problem was a possibly unwanted switch of the x and y coordinates because the problem with the recalibration happened even there and in the arena. I tested the code with a switch of the x and y variables in the simulation which fixed the error there but this did not help in the real arena. This means that this was not the cause of the problem.\
+The solution for this was problem came then with the [remappping of the arena](#the-map-was-to-inaccurate) and hard coding of the helper goal into my algorithmn. This ensured that the robot could drive from the start position to the helper goal where it oriented itself with the opening and manually moved into the hard zone.
+## The map was to inaccurate
+The robot had the habit of missing points by a huge margin but the position of the goals was just before testing the code measured. The reason for that was most likely that the arena had multiple changes because of the interference us humans, e.g. we entered the arena to grab our robot and place it in the starting area instead of using teleop and driving the robot towards the starting area.
+The easy solution for this was to remap the entire map and measure the goals again. The result of theses actions was that the robot moved more accurately and hit the points everytime.
+## The robot did not orient correctly with the wall opening
+The last problem during the development was the reorientation of the robot.\
+The issue here was that the turning speed of the robot changed the orientation after the stop of the robot because the robot had leftover momentum from the turn which caused the robot to turn lightly towards the wall left of the wall opening and the robot colliding with the wall.\n
+I attempted to fix this by manually turning the robot into the correct orientation after the move base action server turned the robot towards the opening of the wall. This manual turn should have fixed the inaccurate orientation by slowly turning right until the desired orientation had been reached. But the problem existed even after this correction of the problem caused by the turn.\
+I attempted an different solution instead of the manual move forwards for the final competition which would have caused the robot to use move base to move towards the sixth goal from the helper goal. But because the robot never had the chance to move into the hard zone this change could not be tested.
+## Accidentally deleted my development branch
+I accidentally deleted my development branch today on the 29th February because if forgot to uncheck the delete source branch checkbox in git. The easy solution for this problem to create a new development branch because the master branch was with this merge identical the the deleted source and development branch.
+## Forgotten connections between commit and issues
+I forgot a few times to link my issues to the commits by referencing the issue id in the commits. To solve this, I found out that when i add this id in my commit as a comment, the commit and issues will also be linked and can be viewed by that link.
