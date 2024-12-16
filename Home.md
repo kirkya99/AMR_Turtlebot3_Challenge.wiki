@@ -1,3 +1,4 @@
+Welcome to my Wiki for my AMR project. You can read about the project in the following pages:
 1. [General description / Concept](General-Description-and-Concept)
 2. [Implementation / Robot Behavior](Implementation-and-Robot-Behavior)
 3. [Problems and Solutions](Problems-and-Solutions)
