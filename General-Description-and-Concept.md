@@ -1,6 +1,6 @@
 # General Description and Concept
 ## General Description
-![alt text](image-1.png)
+![Arena Map](https://github.com/kirkya99/AMR_Turtlebot3_Challenge/blob/master/image-1.png)
 The robot has the task of moving towards known specific goals in an sensible order. First it has to move towards all points in the easy zone before it moves towards the wall opening into the hard zone. There it orients itself with the opening. The robot moves then forward until it has reached the desired goal which is the opening to the hard zone.
 The next and last step is the movement to the remaining goals in the hard zone.
 
